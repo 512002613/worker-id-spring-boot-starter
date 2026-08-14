@@ -1,0 +1,20 @@
+worker:
+  id:
+    # LOCAL | REDIS | ZOOKEEPER | CONSUL | NACOS | ETCD
+    type: local
+    # fixed id used when type=local
+    local:
+      worker-id: 1
+    # stable instance identity (recommended in k8s: set to ${HOSTNAME})
+    # instance-id: ${HOSTNAME}
+    renew-enabled: true
+    renew-interval-ms: 10000
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

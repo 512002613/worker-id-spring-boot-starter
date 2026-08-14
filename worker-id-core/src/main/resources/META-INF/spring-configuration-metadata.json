@@ -1,0 +1,139 @@
+{
+  "properties": [
+    {
+      "name": "worker.id.type",
+      "type": "java.lang.String",
+      "description": "Backend used to allocate the worker id: local / redis / zookeeper / consul / nacos / etcd, or any custom provider type."
+    },
+    {
+      "name": "worker.id.worker-id-bits",
+      "type": "java.lang.Integer",
+      "description": "Bits reserved for the worker id. Max workers = 2^workerIdBits - 1 (default 1023). Must be in (0, 20]."
+    },
+    {
+      "name": "worker.id.instance-id",
+      "type": "java.lang.String",
+      "description": "Stable identity of this instance, used as the claim key for stable backends. Falls back to hostname-pid when blank."
+    },
+    {
+      "name": "worker.id.renew-enabled",
+      "type": "java.lang.Boolean",
+      "description": "Enable the background renewal / keep-alive scheduler."
+    },
+    {
+      "name": "worker.id.renew-interval-ms",
+      "type": "java.lang.Long",
+      "description": "Renewal interval in milliseconds."
+    },
+    {
+      "name": "worker.id.local.worker-id",
+      "type": "java.lang.Long",
+      "description": "Fixed worker id used when type=local."
+    },
+    {
+      "name": "worker.id.redis.key-prefix",
+      "type": "java.lang.String",
+      "description": "Redis key prefix for the worker id namespace."
+    },
+    {
+      "name": "worker.id.redis.ttl-seconds",
+      "type": "java.lang.Long",
+      "description": "TTL (seconds) of the claimed slot key; the slots set TTL is 2 * ttl."
+    },
+    {
+      "name": "worker.id.zookeeper.connect-string",
+      "type": "java.lang.String",
+      "description": "Zookeeper connection string."
+    },
+    {
+      "name": "worker.id.zookeeper.base-path",
+      "type": "java.lang.String",
+      "description": "Parent znode path for worker nodes."
+    },
+    {
+      "name": "worker.id.zookeeper.session-timeout-ms",
+      "type": "java.lang.Integer",
+      "description": "Zookeeper session timeout in milliseconds."
+    },
+    {
+      "name": "worker.id.zookeeper.connection-timeout-ms",
+      "type": "java.lang.Integer",
+      "description": "Zookeeper connection timeout in milliseconds."
+    },
+    {
+      "name": "worker.id.consul.host",
+      "type": "java.lang.String",
+      "description": "Consul agent host."
+    },
+    {
+      "name": "worker.id.consul.port",
+      "type": "java.lang.Integer",
+      "description": "Consul agent port."
+    },
+    {
+      "name": "worker.id.consul.base-path",
+      "type": "java.lang.String",
+      "description": "KV base path for the allocation map."
+    },
+    {
+      "name": "worker.id.consul.session-ttl-seconds",
+      "type": "java.lang.Integer",
+      "description": "Renewal TTL (seconds); a slot not renewed within 2 * ttl is reclaimable."
+    },
+    {
+      "name": "worker.id.consul.acl-token",
+      "type": "java.lang.String",
+      "description": "Optional ACL token for KV access."
+    },
+    {
+      "name": "worker.id.nacos.server-addr",
+      "type": "java.lang.String",
+      "description": "Nacos server address."
+    },
+    {
+      "name": "worker.id.nacos.namespace",
+      "type": "java.lang.String",
+      "description": "Optional Nacos namespace id."
+    },
+    {
+      "name": "worker.id.nacos.group",
+      "type": "java.lang.String",
+      "description": "Config group holding the allocation map."
+    },
+    {
+      "name": "worker.id.nacos.data-id",
+      "type": "java.lang.String",
+      "description": "Config dataId holding the allocation map."
+    },
+    {
+      "name": "worker.id.nacos.username",
+      "type": "java.lang.String",
+      "description": "Optional auth username."
+    },
+    {
+      "name": "worker.id.nacos.password",
+      "type": "java.lang.String",
+      "description": "Optional auth password."
+    },
+    {
+      "name": "worker.id.nacos.ttl-seconds",
+      "type": "java.lang.Long",
+      "description": "Renewal TTL (seconds); a slot not renewed within 2 * ttl is reclaimable."
+    },
+    {
+      "name": "worker.id.etcd.endpoints",
+      "type": "java.lang.String",
+      "description": "Comma-separated etcd endpoints."
+    },
+    {
+      "name": "worker.id.etcd.base-path",
+      "type": "java.lang.String",
+      "description": "Key prefix for the worker id namespace."
+    },
+    {
+      "name": "worker.id.etcd.lease-ttl-seconds",
+      "type": "java.lang.Long",
+      "description": "Lease TTL (seconds); the key is deleted when the lease expires."
+    }
+  ]
+}
